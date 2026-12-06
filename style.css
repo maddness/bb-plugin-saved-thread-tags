@@ -1,0 +1,83 @@
+.stt-shade { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .32); }
+.stt-frame {
+  position: fixed; z-index: 101; top: var(--stt-vtop, 0); left: var(--stt-vleft, 0);
+  width: var(--stt-vwidth, 100%); height: var(--stt-vheight, 100dvh); box-sizing: border-box;
+  container-type: size; display: flex; align-items: flex-start; justify-content: center; padding: min(16dvh, 7rem) 12px 12px; pointer-events: none;
+}
+.stt-dialog {
+  box-sizing: border-box; width: min(28rem, 100%); max-height: 100%; min-height: 0; overflow-y: auto;
+  overscroll-behavior: contain; pointer-events: auto;
+  border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  background: var(--popover); color: var(--popover-foreground);
+  box-shadow: 0 12px 48px rgb(0 0 0 / .18); font-size: 14px;
+}
+.stt-dialog button, .stt-page button { cursor: pointer; }
+.stt-dialog button:disabled { opacity: .5; cursor: default; }
+.stt-dialog :focus-visible, .stt-page :focus-visible, .stt-menu-item:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.stt-heading, .stt-field { display: flex; align-items: center; gap: 8px; }
+.stt-heading { margin-bottom: 12px; }
+.stt-heading h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 16px; }
+.stt-icon { width: 30px; height: 30px; border-radius: 6px; font-size: 21px; line-height: 1; }
+.stt-icon:hover, .stt-choices button:hover, .stt-choices [aria-selected=true],
+.stt-menu-item:hover, .stt-menu-item:focus { background: var(--accent); color: var(--accent-foreground); }
+.stt-menu-item { width: 100%; text-align: left; }
+.stt-thread-title, .stt-empty, .stt-caption { color: var(--muted-foreground); }
+.stt-thread-title { margin: -4px 0 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stt-field input { min-width: 0; flex: 1; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.stt-primary { padding: 8px 14px; border-radius: 6px; background: var(--primary); color: var(--primary-foreground); }
+.stt-caption { margin: 14px 0 5px; font-size: 12px; }
+.stt-choices { max-height: min(40dvh, calc(var(--stt-vheight, 100dvh) * .4)); overflow-y: auto; overscroll-behavior: contain; }
+.stt-choices button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border-radius: 6px; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+.stt-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.stt-chips button { padding: 3px 8px; border: 1px solid var(--border); border-radius: 20px; overflow-wrap: anywhere; }
+.stt-dialog [role=alert] { color: var(--destructive); margin: 8px 0; }
+@media (max-width: 650px), (pointer: coarse) {
+  .stt-frame { padding: max(4px, env(safe-area-inset-top)) 0 max(4px, env(safe-area-inset-bottom)); }
+  .stt-dialog { padding: 12px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left)); }
+  .stt-field input { font-size: 16px; } /* iOS zooms smaller controls on focus. */
+  .stt-choices button { min-height: 42px; }
+  .stt-dialog-edit .stt-field { position: sticky; top: 0; z-index: 1; background: var(--popover); }
+}
+.stt-page {
+  width: 100%; min-width: 0; min-height: 0; flex: 1;
+  padding: 0 0 8px; overflow-y: auto; background-color: var(--sidebar);
+}
+/* A route sidebar receives px-2 from bb; the native thread list starts flush. */
+.stt-route-sidebar { margin-inline: calc(-2 * var(--spacing, .25rem)); }
+.stt-shelves { display: flex; flex-direction: column; min-width: 0; padding-inline: calc(1.5 * var(--spacing, .25rem)); }
+/* Active reserves a 16px action slot. Match its first-row baseline even
+   though the tag shelf only needs a chevron. */
+.stt-shelves > section:first-child > div:first-child > button > span:last-child {
+  min-height: calc(4 * var(--spacing, .25rem));
+}
+/* The sidebar's own build emits its header utilities. BB builds this plugin's
+   CSS separately, so bind the divider and open state to the same theme here. */
+.stt-shelves > section > div > button > .bg-sidebar-border {
+  height: 1px; min-width: 8px; flex: 1 0 8px; background-color: var(--sidebar-border);
+}
+.stt-shelves > section > div > button[aria-expanded="true"] [data-icon="ChevronDown"] { rotate: 180deg; }
+.stt-shelves > section > div > button > span:first-child { min-width: 0; flex-shrink: 1; }
+.stt-tag-caption { display: inline-flex; min-width: 0; white-space: pre; }
+.stt-tag-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stt-tag-caption > :last-child { flex: none; }
+.stt-page > .stt-empty, .stt-page > [role="status"], .stt-page > [role="alert"] { margin: 12px 10px; }
+.stt-cards { display: flex; flex-direction: column; gap: 1px; padding: 0; margin: 0; list-style: none; }
+.stt-thread, .stt-card { min-width: 0; }
+.stt-shelves [data-bb-sidebar-root] { width: 100%; }
+.stt-card-link { z-index: 1; cursor: pointer; }
+.stt-card:has(.stt-card-link[aria-current="page"]) { background-color: var(--sidebar-accent); }
+
+@container (max-height: 215px) {
+  .stt-dialog-edit .stt-thread-title { display: none; }
+  .stt-dialog-edit .stt-heading { margin-bottom: 4px; }
+  .stt-dialog-edit .stt-choices { max-height: 60px; }
+}
+
+.stt-list-heading button { padding: 2px 6px; border-radius: 6px; color: var(--muted-foreground); font-size: 12px; }
+.stt-list-heading button:hover { color: var(--foreground); background: var(--sidebar-accent); }
+.stt-pick-thread { margin: auto; padding: 16px; color: var(--muted-foreground); }
+
+.stt-card .bb-sidebar-monogram::before { content: attr(data-letter); }
+.stt-card .bb-sidebar-project-stripe { background: var(--bb-sidebar-project); }
+.stt-card .bb-sidebar-project-name { color: var(--bb-sidebar-project-text-light); }
+.dark .stt-card .bb-sidebar-project-name { color: var(--bb-sidebar-project-text-dark); }
