@@ -63,7 +63,6 @@
 .stt-page > .stt-empty, .stt-page > [role="status"], .stt-page > [role="alert"] { margin: 12px 10px; }
 .stt-cards { display: flex; flex-direction: column; gap: 1px; padding: 0; margin: 0; list-style: none; }
 .stt-thread, .stt-card { min-width: 0; }
-.stt-shelves [data-bb-sidebar-root] { width: 100%; }
 .stt-card-link { z-index: 1; cursor: pointer; }
 .stt-card:has(.stt-card-link[aria-current="page"]) { background-color: var(--sidebar-accent); }
 
