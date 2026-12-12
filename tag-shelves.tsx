@@ -26,30 +26,29 @@ function TaggedCard({ link, thread, project, color, stripe, selected, iconsEnabl
 }) {
   const navigate = useBbNavigate();
   const projectId = thread?.projectId ?? link.projectId;
-  const emphasis = thread?.isUnread ? "unread" : thread?.indicator === "none" ? "read-idle" : "active";
+  const muted = !thread?.isUnread && thread?.indicator === "none";
   return <li className="stt-thread"><ThreadMenu thread={{ id: link.threadId }}>
-    <div data-bb-sidebar-root="">
-      <div data-parent-card="" style={color ? projectColorStyle(color) : undefined}
-        className="stt-card relative rounded-md px-2.5 py-2 hover:bg-sidebar-accent/60">
-        {stripe && color && <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 left-0.5 top-1.5 w-0.5 rounded-full bb-sidebar-project-stripe"/>}
-        {/* The link opens a native thread. Omit the status list's badge hook so
-            external decorators leave this project-and-title card alone. */}
-        <a className="stt-card-link absolute inset-0 touch-pan-y rounded-md"
-          href={thread?.href ?? navigate.experimental_threadHref(link.threadId)}
-          aria-current={selected ? "page" : undefined} aria-label={thread?.displayTitle ?? link.title}
-          onClick={event => {
-            if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) onOpen?.(event, link.threadId);
-          }}/>
-        <div className="pointer-events-none relative flex h-5 min-w-0 items-center gap-1.5">
-          <span data-settle-fade="" className="flex min-w-0 flex-1 items-center gap-1.5 text-2xs font-medium text-muted-foreground">
-            <ProjectBadge name={project} projectId={projectId} iconsEnabled={iconsEnabled}/>
-            <span className={"stt-project-name min-w-0 truncate" + (color ? " bb-sidebar-project-name" : "")}>{project}</span>
-          </span>
-        </div>
-        <div data-row-emphasis={emphasis} className={"pointer-events-none relative mt-0.5 truncate text-sm " +
-          (emphasis === "read-idle" ? "text-muted-foreground" : "text-foreground") + (thread?.isUnread ? " font-medium" : "")}>
-          {thread ? <ThreadTitle threadId={thread.id}/> : link.title}
-        </div>
+    {/* BB Sidebar applies its multi-column status layout to its own row attributes. */}
+    <div style={color ? projectColorStyle(color) : undefined}
+      className="stt-card relative rounded-md px-2.5 py-2 hover:bg-sidebar-accent/60">
+      {stripe && color && <span aria-hidden="true" className="pointer-events-none absolute bottom-1.5 left-0.5 top-1.5 w-0.5 rounded-full bb-sidebar-project-stripe"/>}
+      {/* The link opens a native thread. Omit the status list's badge hook so
+          external decorators leave this project-and-title card alone. */}
+      <a className="stt-card-link absolute inset-0 touch-pan-y rounded-md"
+        href={thread?.href ?? navigate.experimental_threadHref(link.threadId)}
+        aria-current={selected ? "page" : undefined} aria-label={thread?.displayTitle ?? link.title}
+        onClick={event => {
+          if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) onOpen?.(event, link.threadId);
+        }}/>
+      <div className="pointer-events-none relative flex h-5 min-w-0 items-center gap-1.5">
+        <span className="flex min-w-0 flex-1 items-center gap-1.5 text-2xs font-medium text-muted-foreground">
+          <ProjectBadge name={project} projectId={projectId} iconsEnabled={iconsEnabled}/>
+          <span className={"stt-project-name min-w-0 truncate" + (color ? " bb-sidebar-project-name" : "")}>{project}</span>
+        </span>
+      </div>
+      <div className={"stt-card-title pointer-events-none relative mt-0.5 truncate text-sm " +
+        (muted ? "text-muted-foreground" : "text-foreground") + (thread?.isUnread ? " font-medium" : "")}>
+        {thread ? <ThreadTitle threadId={thread.id}/> : link.title}
       </div>
     </div>
   </ThreadMenu></li>;
